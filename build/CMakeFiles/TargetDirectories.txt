@@ -1,0 +1,3 @@
+/home/retr0/CloudCli/build/CMakeFiles/cloudctl.dir
+/home/retr0/CloudCli/build/CMakeFiles/edit_cache.dir
+/home/retr0/CloudCli/build/CMakeFiles/rebuild_cache.dir
