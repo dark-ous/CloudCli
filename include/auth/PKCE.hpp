@@ -1,10 +1,18 @@
 #pragma once
-#include<string>
-#include <openssl/rand.h>
-#include<iostream>
+
+#include <string>
+
 class PKCE
 {
 public:
-    std::string generateVerifier();
-    std::string generateChallenge(const std::string &verifier);
+    static std::string generateVerifier();
+    static std::string generateChallenge(
+        const std::string& verifier
+    );
+
+private:
+    static std::string base64UrlEncode(
+        const unsigned char* data,
+        size_t length
+    );
 };
