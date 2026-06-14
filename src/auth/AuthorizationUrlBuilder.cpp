@@ -1,9 +1,22 @@
-#include<iostream>
-#include "include/src/auth/AuthorizationURLBuilder.hpp"
+#include "auth/AuthorizationUrlBuilder.hpp"
 
-void build(const std::string &challange,const std::string &state)
+
+std::string AuthorizationUrlBuilder::build(
+    const std::string &challenge,
+    const std::string &state
+)
 {
+    std::string url =
+        "https://accounts.google.com/o/oauth2/v2/auth"
+        "?client_id=REDACTED_GOOGLE_CLIENT_ID"
+        "&redirect_uri=http://localhost:8080/callback"
+        "&response_type=code"
+        "&scope=https://www.googleapis.com/auth/drive"
+        "&code_challenge=" + challenge +
+        "&code_challenge_method=S256"
+        "&state=" + state +
+        "&access_type=offline"
+        "&prompt=consent";
 
-
-
-};
+    return url;
+}

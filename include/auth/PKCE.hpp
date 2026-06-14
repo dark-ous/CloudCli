@@ -7,17 +7,10 @@
 #include <openssl/sha.h>
 #include <vector>
 
-class PKCE
+namespace PKCE
 {
-public:
-    static std::string generateVerifier();
-    static std::string generateChallenge(
-        const std::string& verifier
-    );
 
-private:
-    static std::string base64UrlEncode(
-        const unsigned char* data,
-        size_t length
-    );
+    std::string generateVerifier();
+    std::string generateChallenge(const std::string& verifier);
+    std::string base64UrlEncode(const unsigned char* data,size_t length);
 };

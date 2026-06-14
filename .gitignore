@@ -1,1 +1,3 @@
 build/
+*.cpp.swn
+*.cpp.save
