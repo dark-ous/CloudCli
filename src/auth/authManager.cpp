@@ -2,6 +2,27 @@
 #include "auth/PKCE.hpp"
 #include "auth/AuthorizationUrlBuilder.hpp"
 
+
+std::string generateState()
+{
+    std::array<unsigned char, 16> bytes;
+
+    if (RAND_bytes(
+            bytes.data(),
+            static_cast<int>(bytes.size())
+        ) != 1)
+    {
+        throw std::runtime_error(
+            "Failed to generate state"
+        );
+    }
+
+    return PKCE::base64UrlEncode(
+        bytes.data(),
+        bytes.size()
+    );
+}
+
 namespace authManager
 {
     void login()
@@ -9,14 +30,11 @@ namespace authManager
 
         std::string verifier = PKCE::generateVerifier();
         std::string challange = PKCE::generateChallenge(verifier);
-               
-        //std::cout << "verifier" << verifier<<'\n';
-        //std::cout << "challanger" << challange<<'\n';
         
-        std::string state("dwadaw");
+        std::string state(generateState());
         
         std::string authurl = AuthorizationUrlBuilder::build(challange,state);
-        std::cout << authurl<<"\n";
+ 	    std::cout << authurl << "\n";       
         
         LocalServer::start();
         

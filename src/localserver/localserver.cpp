@@ -2,15 +2,96 @@
 
 using asio::ip::tcp;
 using std::string;
+void sendSuccessPage(
+    tcp::socket& socket
+)
+{
+    std::string html = R"(
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>CloudCli</title>
+                <style>
+                    * {
+                        margin: 0;
+                        padding: 0;
+                        box-sizing: border-box;
+                    }
 
-void prasehttpRequest(const string &request_line)
+                    body {
+                        height: 100vh;
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        background: #0f172a;
+                        font-family: Arial, sans-serif;
+                        color: white;
+                    }
+
+                    .card {
+                        background: #1e293b;
+                        padding: 2rem;
+                        border-radius: 12px;
+                        text-align: center;
+                        width: 400px;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+                    }
+
+                    h1 {
+                        margin-bottom: 1rem;
+                    }
+
+                    p {
+                        color: #cbd5e1;
+                        margin-bottom: 1rem;
+                    }
+
+                    .success {
+                    color: #56dc42;
+                        font-size: 4rem;
+                        margin-bottom: 1rem;
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="card">
+                    <div class="success">Success</div>
+                    <h1>CloudCli Connected</h1>
+                    <p>Google Drive authentication completed successfully.</p>
+                    <p>You may now close this tab and return to your terminal.</p>
+                </div>
+            </body>
+            </html>
+            )";	
+
+    std::string response =
+        "HTTP/1.1 200 OK\r\n"
+        "Content-Type: text/html\r\n"
+        "Content-Length: " +
+        std::to_string(html.size()) +
+        "\r\n\r\n" +
+        html;
+
+    asio::write(
+        socket,
+        asio::buffer(response)
+    );
+}
+
+void prasehttpRequest(const std::string &request_line)
 {   
-    string method;
-    string path;
-    string version;
+    std::stringstream ss(request_line);
+    std::string method;
+    std::string path;
+    std::string version;
 
+    if (ss >> method >> path >> version) {
+        std::cout << "Path: " << path << "\n";
+    } else {
+        std::cout << "Error: Invalid HTTP request line format.\n";
+    }
+}
 
-};
 
 void read_request(tcp::socket &socket)
 {
@@ -23,6 +104,7 @@ void read_request(tcp::socket &socket)
     std::getline(request_stream, request_line);
     std::cout << request_line << '\n';
     prasehttpRequest(request_line);
+    sendSuccessPage(socket);
 }
 
 
