@@ -7,7 +7,7 @@
 class LocalServer
 {
 public:
-    void start();
-    void stop();
+    static void start();
+    static void stop();
     std::string getAuthCode();
 };

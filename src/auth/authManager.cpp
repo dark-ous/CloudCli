@@ -1,16 +1,23 @@
 #include "auth/authManager.hpp"
+#include "auth/PKCE.hpp"
 
 namespace authManager
 {
     void login()
     {
 
-        LocalServer server;        
-        server.start();
+            
+      
+        
+        std::string verifier = PKCE::generateVerifier();
+        std::string challange = PKCE::generateChallenge(verifier);
         
         
+        std::cout << "verifier" << verifier<<'\n';
+        std::cout << "challanger" << challange<<'\n';
         //std::cout << "Google Drive login not implemented yet.\n";
-        
+  
+        LocalServer::start();
     };
 
 

@@ -7,7 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(OpenSSL REQUIRED)
 find_package(Threads REQUIRED)
-find_package(cppcodec REQUIRED)
+
 
 add_executable(cloudctl
     src/main.cpp
@@ -22,12 +22,12 @@ add_executable(cloudctl
     src/auth/PKCE.cpp
     src/auth/OAuthClient.cpp
     src/auth/TokenStorage.cpp
+    src/auth/AuthorizationUrlBuilder.cpp
 )
 
 target_include_directories(cloudctl PRIVATE src)
 target_include_directories(cloudctl PRIVATE include)
 
-target_link_libraries(cloudcli PRIVATE cppcodec)
 target_link_libraries(cloudctl PRIVATE Threads::Threads)
 target_link_libraries(
     cloudctl

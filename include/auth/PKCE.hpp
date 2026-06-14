@@ -1,6 +1,11 @@
 #pragma once
 
+#include <array>
+#include <stdexcept>
 #include <string>
+#include <openssl/rand.h>
+#include <openssl/sha.h>
+#include <vector>
 
 class PKCE
 {
