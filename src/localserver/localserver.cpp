@@ -78,22 +78,38 @@ void sendSuccessPage(
     );
 }
 
-void prasehttpRequest(const std::string &request_line)
+std::string prasehttpRequest(const std::string &request_line)
 {   
     std::stringstream ss(request_line);
+    
     std::string method;
     std::string path;
     std::string version;
 
     if (ss >> method >> path >> version) {
-        std::cout << "Path: " << path << "\n";
+   
+        std::string authorizationCode;
+        
+        size_t codeStart=path.find("code=");
+        codeStart+=5;
+        size_t codeEnd=path.find("&",codeStart);
+
+        authorizationCode=path.substr(codeStart,codeEnd-codeStart);
+        std::cout << authorizationCode<<"\n";
+
+        return authorizationCode;
+
     } else {
-        std::cout << "Error: Invalid HTTP request line format.\n";
+        //std::cout << "Error: Invalid HTTP request line format.\n";
+        throw std::runtime_error("Error : Invalid HTTP request line format.\n");
     }
+
+    
 }
 
 
-void read_request(tcp::socket &socket)
+
+std::string read_request(tcp::socket &socket)
 {
     asio::streambuf buffer;
     asio::read_until(socket, buffer, "\r\n"); //rawbytes
@@ -103,30 +119,38 @@ void read_request(tcp::socket &socket)
 
     std::getline(request_stream, request_line);
     std::cout << request_line << '\n';
-    prasehttpRequest(request_line);
+    
+    
     sendSuccessPage(socket);
+    
+    return prasehttpRequest(request_line);
 }
 
 
 
-void handle_connection(tcp::acceptor &server,tcp::socket &socket){
+std::string handle_connection(tcp::acceptor &server,tcp::socket &socket){
     
     std::cout << "Waiting for connection!\n";
     server.accept(socket);
     
     std::cout << "Client connected!\n";
-    read_request(socket);
+    
+    
+    return read_request(socket);
 }
 
 
-void LocalServer::start(){
+std::string LocalServer::start(){
     
     asio::io_context io;
     tcp::acceptor server(io,tcp::endpoint(tcp::v4(),8080));
     tcp::socket socket(io);
     
     std::cout << "Starting Local Server....\n";
-    handle_connection(server,socket);
+    
+    
+    
+    return handle_connection(server,socket);;
 }
 
 

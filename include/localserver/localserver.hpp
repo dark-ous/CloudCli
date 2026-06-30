@@ -7,7 +7,9 @@
 class LocalServer
 {
 public:
-    static void start();
+    static std::string start();
     static void stop();
     std::string getAuthCode();
+private:
+    static std::string prasehttpRequest(const std::string &request_line);
 };

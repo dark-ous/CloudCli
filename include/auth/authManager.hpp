@@ -11,7 +11,6 @@ namespace authManager
     bool isLoggedIn();
     void whoami();
     
-    void PKCE();
-    void OAuthClient();
+    
     void TokenStorage();
 }

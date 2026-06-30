@@ -23,6 +23,7 @@ add_executable(cloudctl
     src/auth/OAuthClient.cpp
     src/auth/TokenStorage.cpp
     src/auth/AuthorizationUrlBuilder.cpp
+    src/auth/OAuthClient.cpp
 )
 
 target_include_directories(cloudctl PRIVATE src)

@@ -6,7 +6,10 @@
 namespace AuthorizationUrlBuilder 
 {
 
-	std::string build(const std::string &challange ,
+	std::string build(
+					const std::string &clientId,
+					const std::string &redirectUri,
+					const std::string &challange ,
 					const std::string &state);
 
 

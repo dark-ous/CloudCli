@@ -1,6 +1,10 @@
 #include "auth/authManager.hpp"
 #include "auth/PKCE.hpp"
 #include "auth/AuthorizationUrlBuilder.hpp"
+#include "auth/OAuthClient.hpp"
+
+std::string clientId="REDACTED_GOOGLE_CLIENT_ID";
+std::string redirectUri="http://localhost:8080/callback";
 
 
 std::string generateState()
@@ -33,11 +37,13 @@ namespace authManager
         
         std::string state(generateState());
         
-        std::string authurl = AuthorizationUrlBuilder::build(challange,state);
+        std::string authurl = AuthorizationUrlBuilder::build(clientId,redirectUri,challange,state);
  	    std::cout << authurl << "\n";       
-        
-        LocalServer::start();
-        
+
+        std::string authCode = LocalServer::start();
+
+        OAuthClient client(clientId,redirectUri);
+        client.exchangeCodeForToken(verifier,authCode);
     };
 
 
@@ -55,17 +61,6 @@ namespace authManager
     void whoami(){
         std::cout<<"idk\n";
     }
-    
-    void PKCE(){
-        std::cout << "PKCE skeleton\n";
-    }
-    
-    void OAuthClient(){
-    	std::cout  << "0auth\n";
-    }
 
-    void TokenStorage(){
-    	std::cout << "token storage\n";
-    }
 
 }
