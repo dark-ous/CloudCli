@@ -58,9 +58,7 @@ namespace authManager
         return false;
     }
     
-    void whoami(){
-        std::cout<<"idk\n";
-    }
+    
 
 
 }

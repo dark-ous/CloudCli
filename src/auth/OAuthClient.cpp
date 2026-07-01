@@ -1,6 +1,7 @@
 
 #include "auth/OAuthClient.hpp"
-
+#include <nlohmann/json.hpp>
+#include <fstream>
 // '/r' sends the cursor back to the starting of the line 
 /*
 POST /token HTTP/1.1
@@ -50,17 +51,21 @@ void OAuthClient::exchangeCodeForToken(std::string &verifier,std::string &authCo
                 "\r\n"+body;
 
 
-        std::cout << "\n===== REQUEST =====\n";
-        std::cout << request;
-        std::cout << "\n===================\n";
+        //std::cout << "\n===== REQUEST =====\n";
+        //std::cout << request;
+        //std::cout << "\n===================\n";
         
-        std::cout << "\n===== BODY =====\n";
-        std::cout << body;
-        std::cout << "\n================\n";
+        //std::cout << "\n===== BODY =====\n";
+        //std::cout << body;
+        //std::cout << "\n================\n";
+
+
+
 
         asio::io_context io;
 
         tcp::resolver resolver(io);
+        
         auto endpoints = resolver.resolve("oauth2.googleapis.com","443");
         
         asio::ssl::context sslContext(asio::ssl::context::tls_client);
@@ -84,8 +89,7 @@ void OAuthClient::exchangeCodeForToken(std::string &verifier,std::string &authCo
         the analogy is like getting boxes of 15 apples and u want to stop when i get a mango 
         if u get a mango u will have to keep that 14 apples also 
 
-        /r sends the cursor to the start of the line which might create some anomaly 
-
+        /r sends the cursor to the start of the line which might create some anomaly
         */
         
         std::istream stream(&response);
@@ -133,8 +137,24 @@ void OAuthClient::exchangeCodeForToken(std::string &verifier,std::string &authCo
         stream.get(cr); 
         stream.get(lf);
 
-        std::cout << json;
+        //std::cout << json;
 
+        nlohmann::json tokenResponse = nlohmann::json::parse(json);
+        
+        std::string accessToken = tokenResponse["access_token"];
+        std::string refreshToken = tokenResponse["refresh_token"];
+        int expiresIn = tokenResponse["expires_in"];
+        std::string scope = tokenResponse["scope"];
+        std::string tokenType = tokenResponse["token_type"];
+
+        std::ofstream file("tokens.json");
+        if (!file)
+        {
+            throw std::runtime_error("Failed to open tokens.json");
+        }
+
+        file << tokenResponse.dump(4);
+        file.close();
         //std::cout << "Headers received\n";
         //std::cout << "Buffer after headers: "<< response.size() << '\n';
 
