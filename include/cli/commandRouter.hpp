@@ -9,10 +9,7 @@
 class CommandRouter
 {
     private:
-        std::unordered_map<
-        std::string,
-        std::unique_ptr<ICommand>
-    > commands;
+        std::unordered_map<std::string,std::unique_ptr<ICommand>> commands;
     
     public:
         CommandRouter();

@@ -1,4 +1,4 @@
-//solves the problem of making the command a common type
+//Allows CommandRouter to treat all commands as the same type.
 //polymorphic base class
 
 #pragma once

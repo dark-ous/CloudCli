@@ -3,7 +3,9 @@
 #include"commands/VersionCommand.hpp"
 #include"commands/LoginCommand.hpp"
 #include"commands/WhoAmICommand.hpp"
+#include "commands/UploadCommand.hpp"
 #include "commands/ICommand.hpp"
+#include "commands/ListCommand.hpp"
 
 CommandRouter::CommandRouter()
     {
@@ -18,6 +20,12 @@ CommandRouter::CommandRouter()
         
         commands["whoami"] =
         std::make_unique<WhoAmICommand>();
+
+        commands["upload"] =
+        std::make_unique<UploadCommand>();
+        
+        commands["ls"] =
+        std::make_unique<ListCommand>();
     };
 
 void CommandRouter::route(const int argc,const std::vector<std::string> &args)

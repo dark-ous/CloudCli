@@ -1,7 +1,7 @@
 #include"commands/WhoAmICommand.hpp"
 #include"auth/authManager.hpp"
 #include <iostream>
-#include"network/HttpClient.cpp"
+#include"network/HttpClient.hpp"
 #include <nlohmann/json.hpp>
 #include <fstream>
 
@@ -17,7 +17,6 @@ std::string fetchAccessToken()
 
 
 void WhoAmICommand::execute(const int argc,const std::vector<std::string> &args){
-        
         
 
         HttpClient client;

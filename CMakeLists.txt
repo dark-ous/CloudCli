@@ -12,18 +12,25 @@ find_package(Threads REQUIRED)
 add_executable(cloudctl
     src/main.cpp
     src/auth/authManager.cpp
+    
     src/commands/HelpCommand.cpp
     src/commands/LoginCommand.cpp
     src/commands/VersionCommand.cpp
+    src/commands/ListCommand.cpp
+    src/commands/UploadCommand.cpp
+    src/commands/WhoAmICommand.cpp
+
     src/cli/commandRouter.cpp
     src/core/Logger.cpp
-    src/commands/WhoAmICommand.cpp
     src/localserver/localserver.cpp
+    
+    src/network/HttpClient.cpp
     src/auth/PKCE.cpp
     src/auth/OAuthClient.cpp
-    src/auth/TokenStorage.cpp
+    
     src/auth/AuthorizationUrlBuilder.cpp
     src/auth/OAuthClient.cpp
+    src/auth/TokenFetch.cpp
 )
 
 target_include_directories(cloudctl PRIVATE src)

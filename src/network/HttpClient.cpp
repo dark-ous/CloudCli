@@ -37,6 +37,7 @@ std::string HttpClient::receive()
     
     while(std::getline(stream,line))
     {
+        //std::cout << line << "\n";
         if (line == "\r")
         {
             break;
