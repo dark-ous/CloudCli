@@ -4,6 +4,10 @@
 #pragma once
 #include<vector>
 #include<string>
+#include<network/HttpClient.hpp>
+#include<iostream>
+#include "auth/TokenFetch.hpp"
+
 class ICommand
 {
 public:

@@ -22,8 +22,8 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
 
     client.send(request);
     
-    //std::cout << client.receive();
-    std::string response = client.receive();
+    //std::cout << client.receive_v1();
+    std::string response = client.receive_v1();
 
     auto files = nlohmann::json::parse(response);
     

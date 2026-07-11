@@ -6,6 +6,8 @@
 #include "commands/UploadCommand.hpp"
 #include "commands/ICommand.hpp"
 #include "commands/ListCommand.hpp"
+#include "commands/CreateFolderCommand.hpp"
+#include "commands/DownloadCommand.hpp"
 
 CommandRouter::CommandRouter()
     {
@@ -26,6 +28,13 @@ CommandRouter::CommandRouter()
         
         commands["ls"] =
         std::make_unique<ListCommand>();
+
+        commands["cd"] =
+        std::make_unique<CreateFolderCommand>();
+
+        commands["get"] =
+        std::make_unique<DownloadCommand>();
+
     };
 
 void CommandRouter::route(const int argc,const std::vector<std::string> &args)

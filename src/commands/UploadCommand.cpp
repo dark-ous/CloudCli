@@ -5,7 +5,6 @@
 void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
 {
 
-    //std::cout << argc << '\n';
     
     std::string accessToken = TokenFetch::fetchAccessToken();
 
@@ -29,7 +28,7 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
         body += "--BOUNDARY\r\n";
         body += "Content-Type: application/json; charset=UTF-8\r\n";
         body += "\r\n";
-        body += "{\"name\":\"notes.txt\"}";
+        body += "{\"name\":\""+args[i]+"\"}";
         body += "\r\n";
 
         body += "--BOUNDARY\r\n";
@@ -52,7 +51,7 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
         request+="\r\n";
         request += body;
 
-        std::cout << request;
+        
 
         HttpClient client;
 
@@ -62,8 +61,9 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
         );
         
         client.send(request);
-        std::string response = client.receive();
-        std::cout << response << '\n';
+        //std::string response = ;
+        std::cout << client.getHeaders() << '\n';
+        std::cout << client.receive_v2() << '\n';
     }   
 
 };

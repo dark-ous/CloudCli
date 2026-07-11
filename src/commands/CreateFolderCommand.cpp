@@ -1,0 +1,56 @@
+#include "commands/CreateFolderCommand.hpp"
+#include "network/HttpClient.hpp"
+//#include "auth/TokenFetch.hpp"
+
+
+void CreateFolderCommand::execute(const int argc,const std::vector<std::string> &args)
+{
+    std::string accessToken = TokenFetch::fetchAccessToken();
+
+
+    //application/vnd.google-apps.folder
+    std::string body;
+
+    body += "--BOUNDARY\r\n";
+    body += "Content-Type: application/json; charset=UTF-8\r\n";
+    
+    body += "\r\n";
+    body += "{\"name\":\"Folder0\",\"mimeType\": \"application/vnd.google-apps.folder\"}";
+    body += "\r\n";
+    body += "--BOUNDARY\r\n";
+    body += "Content-Type: text/plain\r\n";
+    body += "\r\n";
+    
+    body += "\r\n";
+    body += "--BOUNDARY--\r\n";
+
+
+    std::string request;
+    request+="POST /upload/drive/v3/files?uploadType=multipart HTTP/1.1\r\n";
+    request+="Host: www.googleapis.com\r\n";
+    request+="Authorization: Bearer "+ accessToken +"\r\n";
+    request+="Content-Type: multipart/related; boundary=BOUNDARY\r\n";
+    request += "Content-Length: " + std::to_string(body.size()) + "\r\n";
+    request+="Connection: close\r\n";
+    request+="\r\n";
+    
+    
+    request += body;
+                 
+
+    HttpClient client;
+
+    client.connect(
+            "www.googleapis.com",
+            "443"
+        );
+    client.send(request);
+    
+    std::cout << "Folder Created ";
+    
+    client.receive_v2();
+    //std::cout << response;
+
+
+
+}

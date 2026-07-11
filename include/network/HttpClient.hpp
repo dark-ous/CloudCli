@@ -17,8 +17,11 @@ class HttpClient
        
         void send(const std::string &request);
        
-        std::string receive();
-       
+        std::string receive_v1();
+        std::basic_streambuf<char>* receive_v2();
+        
+        std::string getHeaders();
+
         void disconnect();
 
     private:
