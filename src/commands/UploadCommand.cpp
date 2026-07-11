@@ -11,7 +11,7 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
 
     for (size_t i=1 ; i < argc ; i++)
     {
-        std::cout << "File Path :" <<args[i] << '\n';
+        //std::cout << "File Path :" <<args[i] << '\n';
         std::ifstream file(args[i]);
         
         if (!file.is_open()) {
@@ -21,7 +21,7 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
         std::stringstream buffer;
         buffer << file.rdbuf();
         std::string fileContent=buffer.str();
-        std::cout << fileContent;
+        //std::cout << fileContent;
 
         std::string body;
 
@@ -62,8 +62,9 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
         
         client.send(request);
         //std::string response = ;
-        std::cout << client.getHeaders() << '\n';
-        std::cout << client.receive_v2() << '\n';
+        client.getResponse();
+        //std::cout << client.getBody() << '\n';
+        //std::cout << client.receive_v1() << '\n';
     }   
 
 };

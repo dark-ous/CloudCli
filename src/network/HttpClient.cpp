@@ -39,6 +39,7 @@ and then proceed accordingly
  
 */
 
+ 
 
 bool isContentLength(std::string line)
 {    
@@ -84,13 +85,8 @@ std::string getContentLength(std::string line)
         value.pop_back();
     }
 
-
-    if (key == "Content-Length")
-    {
-        //std::cout <<"["<<value<< "]\n";
-    }
-
     return value;
+    
 }
 
 std::string HttpClient::receive_v1()
@@ -133,38 +129,57 @@ std::string HttpClient::receive_v1()
 
 }
 
-std::string HttpClient::getHeaders()
+std::string HttpClient::getResponse()
 {   
 
     asio::streambuf response;
-
-    //std::size_t headerByte=0;
-
     asio::read_until(socket, response, "\r\n\r\n");
-    
     std::istream stream(&response);
+
+    
     std::string line;
 
-    std::string headers;
-
+    
+    std::size_t contentLength;
 
     while(std::getline(stream,line))
-    {   
-        
-        headers+=line.substr(0,line.find("\r")) + "\n";
+    {    
+        //response_parsed+=line.substr(0,line.find("\r")) + "\n";
+    
+        if(isContentLength(line))
+        {
+            contentLength = std::stoi(getContentLength(line));
+            //std::cout << (contentLength)<<"\n";
+        }
         if (line == "\r")
         {
             break;
-        }   
+        }
     }
-    return headers;
+    
+    std::size_t alreadyBufferred= response.size();
+    std::string response_parsed;
+    
+    if(alreadyBufferred<contentLength)
+    {
+        asio::read(socket,response,asio::transfer_exactly(contentLength-alreadyBufferred));
+        std::istream streamv(&response);
+        std::string linev;
+        while(std::getline(streamv,linev))
+        {
+            response_parsed+= linev + "\n";
+        };
+    }
+
+    std::cout << response_parsed<<'\n';
+
+    return response_parsed;
     
 }
 
 
 
-
-std::basic_streambuf<char>*HttpClient::receive_v2()
+std::basic_streambuf<char>* HttpClient::receive_v2()
 {   
 
     asio::streambuf response;
@@ -185,7 +200,6 @@ std::basic_streambuf<char>*HttpClient::receive_v2()
         }
         
     }
-
     
     return stream.rdbuf();
     

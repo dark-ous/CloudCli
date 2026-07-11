@@ -20,7 +20,8 @@ class HttpClient
         std::string receive_v1();
         std::basic_streambuf<char>* receive_v2();
         
-        std::string getHeaders();
+        std::string getResponse();
+      
 
         void disconnect();
 
