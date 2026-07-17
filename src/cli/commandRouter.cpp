@@ -8,6 +8,7 @@
 #include "commands/ListCommand.hpp"
 #include "commands/CreateFolderCommand.hpp"
 #include "commands/DownloadCommand.hpp"
+#include "commands/RemoveItemCommand.hpp"
 
 CommandRouter::CommandRouter()
     {
@@ -29,11 +30,14 @@ CommandRouter::CommandRouter()
         commands["ls"] =
         std::make_unique<ListCommand>();
 
-        commands["cd"] =
+        commands["mkdir"] =
         std::make_unique<CreateFolderCommand>();
 
         commands["get"] =
         std::make_unique<DownloadCommand>();
+        
+        commands["rm"] =
+        std::make_unique<RemoveItemCommand>();
 
     };
 

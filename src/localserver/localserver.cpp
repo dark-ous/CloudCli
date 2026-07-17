@@ -91,11 +91,19 @@ std::string prasehttpRequest(const std::string &request_line)
         std::string authorizationCode;
         
         size_t codeStart=path.find("code=");
+        //size_t codeStart = path.find("code=");
+
+        if (codeStart == std::string::npos)
+        {
+            throw std::runtime_error("Authorization code not found.");
+        }
+
+      
         codeStart+=5;
         size_t codeEnd=path.find("&",codeStart);
 
         authorizationCode=path.substr(codeStart,codeEnd-codeStart);
-        std::cout << authorizationCode<<"\n";
+        //std::cout << authorizationCode<<"\n";
 
         return authorizationCode;
 

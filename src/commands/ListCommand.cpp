@@ -6,7 +6,6 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
 {
     std::string accessToken = TokenFetch::fetchAccessToken();
 
-    
     std::string request =
                 "GET /drive/v3/files?q='root'+in+parents&fields=files(id,name,mimeType,size) HTTP/1.1\r\n"
                 "Host: www.googleapis.com\r\n"
@@ -22,8 +21,7 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
 
     client.send(request);
     
-    //std::cout << client.receive_v1();
-    std::string response = client.receive_v1();
+    std::string response = client.chunkedResponse();
 
     auto files = nlohmann::json::parse(response);
     

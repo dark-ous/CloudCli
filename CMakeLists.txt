@@ -21,6 +21,7 @@ add_executable(cloudctl
     src/commands/WhoAmICommand.cpp
     src/commands/CreateFolderCommand.cpp
     src/commands/DownloadCommand.cpp
+    src/commands/RemoveItemCommand.cpp
 
     src/cli/commandRouter.cpp
     src/core/Logger.cpp

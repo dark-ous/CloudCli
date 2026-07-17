@@ -37,6 +37,6 @@ void WhoAmICommand::execute(const int argc,const std::vector<std::string> &args)
 
         client.send(request);
         
-        std::cout <<client.receive_v1();  //json output
+        std::cout <<client.chunkedResponse();  //json output
 }
 

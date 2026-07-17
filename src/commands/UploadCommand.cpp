@@ -62,9 +62,9 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
         
         client.send(request);
         //std::string response = ;
-        client.getResponse();
+        client.printResponse();
         //std::cout << client.getBody() << '\n';
-        //std::cout << client.receive_v1() << '\n';
+        //std::cout << client.chunkedResponse() << '\n';
     }   
 
 };

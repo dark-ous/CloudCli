@@ -3,7 +3,7 @@
 #include<iostream>
 #include<asio.hpp>
 #include <asio/ssl.hpp>
-
+#include "auth/TokenFetch.hpp"
 
 class HttpClient
 {
@@ -17,10 +17,10 @@ class HttpClient
        
         void send(const std::string &request);
        
-        std::string receive_v1();
-        std::basic_streambuf<char>* receive_v2();
+        std::string chunkedResponse();
+        std::basic_streambuf<char>* bufferResponse();
         
-        std::string getResponse();
+        std::string printResponse();
       
 
         void disconnect();

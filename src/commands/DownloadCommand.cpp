@@ -52,7 +52,7 @@ void DownloadCommand::execute(const int argc,const std::vector<std::string> &arg
         std::string nameRequest= getName(args[i],accessToken);
         
         client.send(nameRequest);
-        std::string nameResponse = client.receive_v1();
+        std::string nameResponse = client.chunkedResponse();
 
         auto nameJson = nlohmann::json::parse(nameResponse);
         std::string name = nameJson["name"];
@@ -61,8 +61,8 @@ void DownloadCommand::execute(const int argc,const std::vector<std::string> &arg
         client.send(dataRequest);
 
         std::ofstream output(name,std::ios::binary);        
-        output << client.receive_v2();
-        std::cout << client.receive_v1();
+        output << client.bufferResponse();
+        std::cout << client.chunkedResponse();
         
     }
 
