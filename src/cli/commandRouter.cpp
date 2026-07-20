@@ -9,6 +9,8 @@
 #include "commands/CreateFolderCommand.hpp"
 #include "commands/DownloadCommand.hpp"
 #include "commands/RemoveItemCommand.hpp"
+#include "commands/ShareItemCommand.hpp"
+#include "commands/GivePermCommand.hpp"
 
 CommandRouter::CommandRouter()
     {
@@ -38,6 +40,12 @@ CommandRouter::CommandRouter()
         
         commands["rm"] =
         std::make_unique<RemoveItemCommand>();
+
+        commands["share"] =
+        std::make_unique<ShareItemCommand>();
+
+        commands["perm"] =
+        std::make_unique<GivePermCommand>();
 
     };
 

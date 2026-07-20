@@ -1,0 +1,30 @@
+Major Features
+ 
+ ability to move around in the google drive 
+ via either cd or simple file path system 
+
+ add ability to choose while file if multiple file 
+ with same name exist  ( will help in replacing the 
+ file_id system totally ) we can show the parent folder
+ to get more context of the file
+
+ watch folder's anychange to the folder will be 
+ update to the google drive
+
+ sync everytime this command runs we update the folder/file in the 
+ google drive 
+    
+    now the logic here can we we either save the filepath and 
+    the new fileid with a relation so we can make sure we are making changes
+    to the correct folder we can save 2 instances one in google drive 
+    and one locally and we will sync them after every change 
+    
+    ----multiple precautions to be taken here----
+
+
+Minor Features
+
+ share done 
+ perm done 
+ trash 
+

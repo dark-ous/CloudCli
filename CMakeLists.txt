@@ -22,6 +22,8 @@ add_executable(cloudctl
     src/commands/CreateFolderCommand.cpp
     src/commands/DownloadCommand.cpp
     src/commands/RemoveItemCommand.cpp
+    src/commands/ShareItemCommand.cpp
+    src/commands/GivePermCommand.cpp
 
     src/cli/commandRouter.cpp
     src/core/Logger.cpp

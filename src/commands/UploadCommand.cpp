@@ -46,10 +46,10 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
         request+="Host: www.googleapis.com\r\n";
         request+="Authorization: Bearer "+ accessToken +"\r\n";
         request+="Content-Type: multipart/related; boundary=BOUNDARY\r\n";
-        request += "Content-Length: " + std::to_string(body.size()) + "\r\n";
+        request+="Content-Length: " + std::to_string(body.size()) + "\r\n";
         request+="Connection: close\r\n";
         request+="\r\n";
-        request += body;
+        request+= body;
 
         
 

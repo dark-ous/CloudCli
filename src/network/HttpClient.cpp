@@ -143,9 +143,9 @@ std::string checkResponse(std::string &line)
     
     if (singleDigit==2)
     {
-        //std::string msg= line.substr(12,line.size()-12);
-        //return "Your Request was Success : " + msg;
-        return "";
+        std::string msg= line.substr(12,line.size()-12);
+        return "Your Request was Success : " + msg;
+        //return "";
     }
 
     if (singleDigit==4)
