@@ -1,13 +1,36 @@
 #include "commands/ListCommand.hpp"
 #include "auth/TokenFetch.hpp"
 #include "network/HttpClient.hpp"
+#include "utils/utils.hpp"
 
 void ListCommand::execute(const int argc,const std::vector<std::string> &args)
 {
     std::string accessToken = TokenFetch::fetchAccessToken();
 
+    std::string query="'root' in parents ";
+    
+    for (int i = 1 ; i<argc ; i++)
+    {   
+        std::string flag=args[i];
+        
+        if(flag=="-files")
+        {
+            query+="and mimeType!='application/vnd.google-apps.folder'";
+        }
+        if(flag=="-folder")
+        {
+            query+="and mimeType='application/vnd.google-apps.folder'";
+        }
+
+    }
+
+    std::cout << query;
+    
+
+    query=Util::urlEncoder(query);
+
     std::string request =
-                "GET /drive/v3/files?q='root'+in+parents&fields=files(id,name,mimeType,size) HTTP/1.1\r\n"
+                "GET /drive/v3/files?q="+query+"&fields=files(id,name,mimeType,size) HTTP/1.1\r\n"
                 "Host: www.googleapis.com\r\n"
                 "Authorization: Bearer " + accessToken + "\r\n"
                 "Connection: close\r\n"

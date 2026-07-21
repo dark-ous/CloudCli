@@ -39,7 +39,6 @@ and then proceed accordingly
  
 */
 
- 
 
 bool isContentLength(std::string line)
 {    
@@ -87,48 +86,6 @@ std::string getContentLength(std::string line)
     
 }
 
-std::string HttpClient::chunkedResponse()
-{
-    asio::streambuf response;
- 
-    asio::read_until(socket, response, "\r\n\r\n");
-
-    std::istream stream(&response);
-
-    std::string line;
-    
-    while(std::getline(stream,line))
-    {
-        //std::cout << line << "\n";
-        if (line == "\r")
-        {
-            break;
-        }
-
-    }
-
-    std::string chunkSizeHex;
-
-    asio::read_until(socket,response,"\r\n");
-
-    std::getline(stream,chunkSizeHex);
-
-    std::size_t chunkSize = std::stoul(chunkSizeHex,nullptr,16);
-    
-
-    if (response.size() < chunkSize+2)
-    {
-        std::size_t bytesNeeded = chunkSize+2 - response.size();
-        asio::read(socket,response,asio::transfer_exactly(bytesNeeded));
-    }
-
-    std::string json(chunkSize,'\0');
-    stream.read(json.data(),chunkSize);
-    
-    //std::cout << json;
-    return json;
-
-}
 
 int getResponseCode(std::string &line)
 {  
@@ -164,6 +121,55 @@ std::string checkResponse(std::string &line)
 }
 
 
+std::string HttpClient::chunkedResponse()
+{
+    asio::streambuf response;
+ 
+    asio::read_until(socket, response, "\r\n\r\n");
+
+    std::istream stream(&response);
+
+    std::string line;
+    
+    int temp=0;
+    while(std::getline(stream,line))
+    {
+
+        if (temp==0)
+        {
+            std::cout << checkResponse(line) << "\n";
+            temp++;
+        }
+        //std::cout << line << "\n";
+        if (line == "\r")
+        {
+            break;
+        }
+
+    }
+
+    std::string chunkSizeHex;
+
+    asio::read_until(socket,response,"\r\n");
+
+    std::getline(stream,chunkSizeHex);
+
+    std::size_t chunkSize = std::stoul(chunkSizeHex,nullptr,16);
+    
+
+    if (response.size() < chunkSize+2)
+    {
+        std::size_t bytesNeeded = chunkSize+2 - response.size();
+        asio::read(socket,response,asio::transfer_exactly(bytesNeeded));
+    }
+
+    std::string json(chunkSize,'\0');
+    stream.read(json.data(),chunkSize);
+    
+    //std::cout << json;
+    return json;
+
+}
 
 std::string HttpClient::printResponse()
 {   

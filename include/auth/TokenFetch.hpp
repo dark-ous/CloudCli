@@ -2,6 +2,6 @@
 
 class TokenFetch
 {
-public:
-    static std::string fetchAccessToken();
+    public:
+        static std::string fetchAccessToken();
 };

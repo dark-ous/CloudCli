@@ -3,15 +3,17 @@ Major Features
  ability to move around in the google drive 
  via either cd or simple file path system 
 
- add ability to choose while file if multiple file 
+ easiest** add ability to choose while file if multiple file 
  with same name exist  ( will help in replacing the 
  file_id system totally ) we can show the parent folder
  to get more context of the file
 
- watch folder's anychange to the folder will be 
+ harder** watch folder's anychange to the folder will be 
  update to the google drive
+    how will i know if there is any change?
+    hash? like git hmmmmmm
 
- sync everytime this command runs we update the folder/file in the 
+ easier** sync everytime this command runs we update the folder/file in the 
  google drive 
     
     now the logic here can we we either save the filepath and 
@@ -19,12 +21,18 @@ Major Features
     to the correct folder we can save 2 instances one in google drive 
     and one locally and we will sync them after every change 
     
+    can use this
+    https://developers.google.com/workspace/drive/api/guides/appdata
+    
+    
     ----multiple precautions to be taken here----
 
 
 Minor Features
 
+ add filter to ls /list 
  share done 
  perm done 
- trash 
+ trash not so imp* 
 
+ add a encorder and a seralizer

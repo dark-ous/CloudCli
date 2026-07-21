@@ -18,11 +18,13 @@ class HttpClient
         void send(const std::string &request);
        
         std::string chunkedResponse();
+        
         std::basic_streambuf<char>* bufferResponse();
         
         std::string printResponse();
+        
+        std::string urlEncorder(const std::string &url);
       
-
         void disconnect();
 
     private:
