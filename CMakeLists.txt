@@ -30,6 +30,7 @@ add_executable(cloudctl
     src/localserver/localserver.cpp
     
     src/network/HttpClient.cpp
+    src/network/driveClient/DriveClient.cpp
     src/auth/PKCE.cpp
     src/auth/OAuthClient.cpp
     

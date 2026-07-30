@@ -1,12 +1,31 @@
 #include "commands/CreateFolderCommand.hpp"
 #include "network/HttpClient.hpp"
-//#include "auth/TokenFetch.hpp"
-
+#include "network/driveClient/DriveClient.hpp"
 
 void CreateFolderCommand::execute(const int argc,const std::vector<std::string> &args)
 {
+
     std::string accessToken = TokenFetch::fetchAccessToken();
-    
+    std::string folderName = args[1];
+      
+
+    DriveClient drive(accessToken);
+  
+
+    drive.createFolder(folderName,"root");
+
+    std::cout << "Folder Was Created with ID : " << "\n";
+
+
+
+
+
+
+
+
+
+
+    /*
     for(std::size_t i = 1; i<argc; i++)
     {
      
@@ -29,7 +48,7 @@ void CreateFolderCommand::execute(const int argc,const std::vector<std::string> 
 
 
         std::string request;
-        request+="POST /upload/drive/v3/files?uploadType=multipart HTTP/1.1\r\n";
+        request+="POST /upload/drive/v3/files HTTP/1.1\r\n";
         request+="Host: www.googleapis.com\r\n";
         request+="Authorization: Bearer "+ accessToken +"\r\n";
         request+="Content-Type: multipart/related; boundary=BOUNDARY\r\n";
@@ -54,6 +73,7 @@ void CreateFolderCommand::execute(const int argc,const std::vector<std::string> 
         
         //std::cout << response;
     }
+    */
 
 
 }

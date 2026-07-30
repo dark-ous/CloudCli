@@ -36,3 +36,20 @@ Minor Features
  trash not so imp* 
 
  add a encorder and a seralizer
+
+Todo Update 
+   
+   implement folder upload ( rn can only uplaod files via upload command)
+      >> extract all the files/folder from the main folder 
+         add in queue ig
+   
+   implement creating files / folder in existing folders in gd 
+      >> create a utility function (reuseable) for creating files 
+          parameters can be filepath and parentID(googledrive)
+
+
+   check out documentation for mroe
+
+   fix system_error in remove command caused by transfer-coding i think something realted 
+   to unorderedmap !! byebye
+

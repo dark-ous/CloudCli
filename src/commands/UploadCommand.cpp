@@ -5,13 +5,11 @@
 void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
 {
 
-    
     std::string accessToken = TokenFetch::fetchAccessToken();
-
 
     for (size_t i=1 ; i < argc ; i++)
     {
-        //std::cout << "File Path :" <<args[i] << '\n';
+        
         std::ifstream file(args[i]);
         
         if (!file.is_open()) {
@@ -21,7 +19,6 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
         std::stringstream buffer;
         buffer << file.rdbuf();
         std::string fileContent=buffer.str();
-        //std::cout << fileContent;
 
         std::string body;
 
@@ -51,8 +48,6 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
         request+="\r\n";
         request+= body;
 
-        
-
         HttpClient client;
 
         client.connect(
@@ -62,7 +57,7 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
         
         client.send(request);
         //std::string response = ;
-        client.printResponse();
+        client.receive();
         //std::cout << client.getBody() << '\n';
         //std::cout << client.chunkedResponse() << '\n';
     }   

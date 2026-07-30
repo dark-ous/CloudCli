@@ -1,0 +1,24 @@
+#pragma once
+#include<string>
+#include "network/HttpClient.hpp"
+
+class DriveClient
+{
+    public:
+        DriveClient(const std::string accessToken);
+        ~DriveClient()=default;
+
+        std::string createFolder(const std::string &folderName,
+            const std::string &parentID);
+
+    private:
+        HttpClient m_client;
+        std::string m_accessToken;
+
+        std::string sendRequest(const std::string &method,
+                                const std::string &path,
+                                const std::string &jsonBody);
+
+
+
+};

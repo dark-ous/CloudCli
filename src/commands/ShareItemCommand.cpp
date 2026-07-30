@@ -8,7 +8,6 @@ void ShareItemCommand::execute(const int argc,const std::vector<std::string> &ar
 
     std::string request;
 
-    //request+="POST /drive/v3/files/"+ItemID+"/permissions HTTP/1.1\r\n";
     request+="GET /drive/v3/files/"+ItemID+"?fields=shared,webViewLink HTTP/1.1\r\n";
     request+="Host: www.googleapis.com\r\n";
     request+="Authorization: Bearer "+ accessToken +"\r\n";
@@ -26,9 +25,9 @@ void ShareItemCommand::execute(const int argc,const std::vector<std::string> &ar
     
     client.send(request);
     
-    std::string response = client.chunkedResponse();
+    HttpResponse response = client.receive();
     
-    std::cout << response << "\n";
+    std::cout << response.body << "\n";
     
     /* 
     refine the below logic to check if this item 

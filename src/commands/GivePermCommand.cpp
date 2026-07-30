@@ -69,7 +69,7 @@ void GivePermCommand::execute(const int argc,const std::vector<std::string> &arg
     
     client.send(request);
     
-    std::cout << client.printResponse();
+    client.receive();
     //std::cout << client.chunkedResponse();
 
 }

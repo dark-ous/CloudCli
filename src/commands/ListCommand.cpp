@@ -7,13 +7,21 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
 {
     std::string accessToken = TokenFetch::fetchAccessToken();
 
-    std::string query="'root' in parents ";
+    std::string FolderID="root";
+    
+    if(args[1]!="-file" & args[1]!="-folder")
+    {
+        FolderID=args[1];
+    }
+
+    std::string query="'"+FolderID+"'"+" in parents ";
     
     for (int i = 1 ; i<argc ; i++)
     {   
+
         std::string flag=args[i];
         
-        if(flag=="-files")
+        if(flag=="-file")
         {
             query+="and mimeType!='application/vnd.google-apps.folder'";
         }
@@ -24,9 +32,7 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
 
     }
 
-    std::cout << query;
-    
-
+    //std::cout << query;
     query=Util::urlEncoder(query);
 
     std::string request =
@@ -37,6 +43,7 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
                 "\r\n";
 
     HttpClient client;
+
     client.connect(
             "oauth2.googleapis.com",
             "443"
@@ -44,9 +51,12 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
 
     client.send(request);
     
-    std::string response = client.chunkedResponse();
+    std::cout << "wdadwadaw" << "\n";
+    
 
-    auto files = nlohmann::json::parse(response);
+    HttpResponse response = client.receive();
+   
+    auto files = nlohmann::json::parse(response.body);
     
     std::cout
     << std::left
@@ -62,7 +72,6 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
         std::string name = file["name"];
         std::string id = file["id"];
         
-
         std::string type =
             file["mimeType"] == "application/vnd.google-apps.folder"
             ? "DIR"
@@ -77,7 +86,5 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
             << '\n';
 
     }
-
-    
 
 }
