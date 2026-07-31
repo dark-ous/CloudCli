@@ -12,16 +12,9 @@ void CreateFolderCommand::execute(const int argc,const std::vector<std::string> 
     DriveClient drive(accessToken);
   
 
-    drive.createFolder(folderName,"root");
+    std::string folderID = drive.createFolder(folderName,"root");
 
-    std::cout << "Folder Was Created with ID : " << "\n";
-
-
-
-
-
-
-
+    std::cout << "Folder Was Created with ID : "<< folderID << "\n";
 
 
 

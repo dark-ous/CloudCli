@@ -1,15 +1,29 @@
 #include "commands/UploadCommand.hpp"
 #include "auth/TokenFetch.hpp"
 #include"network/HttpClient.hpp"
-
+#include "network/driveClient/DriveClient.hpp"
 void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
 {
 
+
+
+
     std::string accessToken = TokenFetch::fetchAccessToken();
+    std::string fileName = args[1];
+      
+
+    DriveClient drive(accessToken);
+  
+
+    std::string folderID = drive.uploadFile(fileName,"root");
+
+    
+
+    /* std::string accessToken = TokenFetch::fetchAccessToken();
 
     for (size_t i=1 ; i < argc ; i++)
     {
-        
+            
         std::ifstream file(args[i]);
         
         if (!file.is_open()) {
@@ -61,5 +75,5 @@ void UploadCommand::execute(const int argc,const std::vector<std::string> &args)
         //std::cout << client.getBody() << '\n';
         //std::cout << client.chunkedResponse() << '\n';
     }   
-
+    */
 };

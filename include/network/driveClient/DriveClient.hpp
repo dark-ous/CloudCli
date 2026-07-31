@@ -11,13 +11,17 @@ class DriveClient
         std::string createFolder(const std::string &folderName,
             const std::string &parentID);
 
+        std::string uploadFile(const std::string &folderName,
+            const std::string &parentID);
+
     private:
         HttpClient m_client;
         std::string m_accessToken;
 
         std::string sendRequest(const std::string &method,
                                 const std::string &path,
-                                const std::string &jsonBody);
+                                const std::string &requestBody,
+                                const std::string &requestType);
 
 
 
