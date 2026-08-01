@@ -1,6 +1,7 @@
 #include<cli/commandRouter.hpp>
 #include"commands/HelpCommand.hpp"
 #include"commands/VersionCommand.hpp"
+#include"commands/UploadFolderCommand.hpp"
 #include"commands/LoginCommand.hpp"
 #include"commands/WhoAmICommand.hpp"
 #include "commands/UploadCommand.hpp"
@@ -46,6 +47,9 @@ CommandRouter::CommandRouter()
 
         commands["perm"] =
         std::make_unique<GivePermCommand>();
+        
+        commands["up"] =
+        std::make_unique<UploadFolderCommand>();
 
     };
 

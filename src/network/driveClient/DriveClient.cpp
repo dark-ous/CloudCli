@@ -3,12 +3,15 @@
 #include <fstream>
 #include <nlohmann/json.hpp>
 
+#include <filesystem>
+
+namespace fs = std::filesystem;
+
 
 DriveClient::DriveClient(const std::string accessToken)
                 :m_accessToken(accessToken)
 {
-   
-    
+
     m_client.connect(
         "www.googleapis.com",
        "443");
@@ -26,7 +29,7 @@ std::string DriveClient::sendRequest(const std::string &method,
     request+=method+" "+path+" "+"HTTP/1.1\r\n";
     request+="Host: www.googleapis.com\r\n";
     request+="Authorization: Bearer "+ m_accessToken +"\r\n";
-    request+="Connection: close \r\n";
+    request+="Connection: keep-alive \r\n";
 
 
     // add switch statement later on here for requestType
@@ -48,11 +51,13 @@ std::string DriveClient::sendRequest(const std::string &method,
         request+=requestBody;
     }
 
+    std::cout << "sendReq check" << "\n";
     m_client.send(request);
- 
-
+    std::cout << "sendReq check" << "\n";
+    
     HttpResponse response = m_client.receive();
-
+    std::cout << "sendReq check" << "\n";
+    
     return response.body;
 
 }
@@ -63,7 +68,8 @@ std::string DriveClient::createFolder(const std::string &folderName,const std::s
 
     nlohmann::json requestBody={
         {"name",folderName},
-        {"mimeType","application/vnd.google-apps.folder"}
+        {"mimeType","application/vnd.google-apps.folder"},
+        {"parents",{parentID}}
     };
     
     std::string response=sendRequest("POST",
@@ -72,30 +78,38 @@ std::string DriveClient::createFolder(const std::string &folderName,const std::s
                                     "json");
 
     nlohmann::json responseJson=nlohmann::json::parse(response);
-    
+
     return responseJson["id"];
 
 
 }
 
-std::string DriveClient::uploadFile(const std::string &fileName,const std::string &parentID="root")
+std::string DriveClient::uploadFile(const std::string &filePath,const std::string &parentID="root")
 {
 
-    std::ifstream file(fileName);
-        
+    std::ifstream file(filePath);
+    
+    std::string fileName = fs::path(filePath).filename();
+    
     if (!file.is_open()) {
         std::cerr << "Error opening file!" << std::endl;
+        return "" ;
     }
+    std::cout << "file opened" << fileName << "\n";
+    std::cout << "check1" "\n";
     
     std::stringstream buffer;
     buffer << file.rdbuf();
+    std::cout << "check2" "\n";
     std::string fileContent=buffer.str();
+    std::cout << "check3" "\n";
     std::string requestBody;
-
+    
     requestBody += "--BOUNDARY\r\n";
     requestBody += "Content-Type: application/json; charset=UTF-8\r\n\r\n";
     
-    requestBody += "{\"name\":\""+fileName+"\"}";
+    requestBody += "{\"name\":\""+fileName+"\",";
+    requestBody += "\"parents\":[\""+parentID+"\"]}";
     
     requestBody += "\r\n";
     requestBody += "--BOUNDARY\r\n";
@@ -106,15 +120,18 @@ std::string DriveClient::uploadFile(const std::string &fileName,const std::strin
     
     requestBody += "\r\n";
     requestBody += "--BOUNDARY--\r\n";
-
-
     
-    std::string response=sendRequest("POST",
-                                    "/upload/drive/v3/files?uploadType=multipart",
-                                    requestBody,
-                                    "file");
-
-    std::cout << response << "\n";
+    
+    std::cout << "check4" "\n";
+    
+    std::string responseBody=sendRequest("POST",
+        "/upload/drive/v3/files?uploadType=multipart",
+        requestBody,
+        "file");
+        
+    std::cout << "check5" "\n";
+    
+    std::cout << responseBody << "\n";
 
     return "";
         

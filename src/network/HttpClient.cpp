@@ -98,6 +98,7 @@ HttpResponse HttpClient::receive()
     if(response.headers["Transfer-Encoding"]=="chunked")
     {
         std::cout << "TransferedEncoding" << "\n";
+        
         chunkedResponse(response,
                         stream,
                         responsebuff);
@@ -204,59 +205,62 @@ std::string checkResponse(std::string &line)
 std::string HttpClient::chunkedResponse(
                             HttpResponse &response,
                             std::istream &stream,
-                            asio::streambuf &responsebuff
-)
+                            asio::streambuf &responsebuff)
 {
- 
     if(response.statusCode==204)
     {
         return response.body;
     }
 
-    try
+
+    while(true)
     {
-        asio::read_until(socket, responsebuff, "\r\n\r\n");
-    }
-    catch(std::system_error &e)
-    {
-        if(!e.code()==1){
-            std::cout << e.what() <<"\n";
+        
+        asio::read_until(socket,responsebuff,"\r\n");
+
+        std::string chunkSizeHex;
+
+        std::getline(stream,chunkSizeHex);
+        
+        if(!chunkSizeHex.empty() && chunkSizeHex.back() == '\n')
+        {
+            chunkSizeHex.pop_back();
+            chunkSizeHex.pop_back();
         }
         
+        std::size_t chunkSize = std::stoul(chunkSizeHex,nullptr,16);
+        
+        std::cout << chunkSize << "\n";
+
+        while(responsebuff.size() < chunkSize +2)
+        {
+            asio::read(socket,responsebuff,asio::transfer_at_least(1));
+        }
+
+        std::string chunk(chunkSize,'\0');
+        stream.read(chunk.data(),chunkSize);
+
+        response.body+=chunk;
+        
+        char cr,lf;
+        stream.get(cr);
+        stream.get(lf);
+
+        if (chunkSize==0){
+            break;
+        }
+
+        
     }
-    
-
-    std::string chunkSizeHex;
-
-    asio::read_until(socket,responsebuff,"\r\n");
-
-    std::getline(stream,chunkSizeHex);
-
-    std::size_t chunkSize = std::stoul(chunkSizeHex,nullptr,16);
-    
-
-    if (responsebuff.size() < chunkSize+2)
-    {
-        std::size_t bytesNeeded = chunkSize+2 - responsebuff.size();
-        asio::read(socket,responsebuff,asio::transfer_exactly(bytesNeeded));
-    }
-
-
-
-    response.body.assign(
-        std::istreambuf_iterator<char>(stream),
-        std::istreambuf_iterator<char>()
-    );
-
-    //std::string json(chunkSize,'\0');
-    //stream.read(json.data(),chunkSize);
-    
-    response.body.resize(response.body.size()-5);  //removed trailing 0 
-
-    //std::cout << json;
+        
     return response.body;
+    
+   
+}      
 
-}
+ 
+
+ 
 
 std::string HttpClient::printResponse(
                             HttpResponse &response,
@@ -264,17 +268,19 @@ std::string HttpClient::printResponse(
                             asio::streambuf &responsebuff
 )
 {   
-    try
-    {
-        asio::read_until(socket, responsebuff, "\r\n\r\n");
-    }
-    catch(std::system_error &e)
-    {
-        if(!e.code()==1){
-            std::cout << e.what() <<"\n";
-        }
-        
-    }
+
+    //try
+    //{
+    //    asio::read_until(socket, responsebuff, "\r\n");
+    //}
+    //catch(std::system_error &e)
+    //{
+    //    if(!e.code()==1){
+    //        std::cout << e.what() <<"\n";
+    //    }
+    //    
+    //}
+ 
     std::string line;
 
     std::size_t contentLength=std::stoi(response.headers["Content-Length"]);
@@ -308,7 +314,7 @@ std::basic_streambuf<char>* HttpClient::bufferResponse()
 
     while(std::getline(stream,line))
     {   
-        std::cout << line << "\n";
+        //std::cout << line << "\n";
         if (line == "\r")
         {
             break;
