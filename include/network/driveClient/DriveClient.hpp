@@ -14,10 +14,14 @@ class DriveClient
         std::string uploadFile(const std::string &folderName,
             const std::string &parentID);
 
+        std::string pwdUsingID(const std::string &DirectoryID);
+        
+
+        
     private:
         HttpClient m_client;
         std::string m_accessToken;
-
+        std::string getItemName(const std::string &ItemID);
         std::string sendRequest(const std::string &method,
                                 const std::string &path,
                                 const std::string &requestBody,

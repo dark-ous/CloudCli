@@ -12,6 +12,7 @@
 #include "commands/RemoveItemCommand.hpp"
 #include "commands/ShareItemCommand.hpp"
 #include "commands/GivePermCommand.hpp"
+#include "commands/PwdCommand.hpp"
 
 CommandRouter::CommandRouter()
     {
@@ -50,6 +51,9 @@ CommandRouter::CommandRouter()
         
         commands["up"] =
         std::make_unique<UploadFolderCommand>();
+
+        commands["pwd"] =
+        std::make_unique<PwdCommand>();
 
     };
 

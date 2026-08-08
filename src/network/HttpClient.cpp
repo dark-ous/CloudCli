@@ -52,12 +52,12 @@ HttpResponse HttpClient::receive()
     streamLine >> version;
     streamLine >> response.statusCode;
     
-    std::cout << response.statusCode << "\n";
+    //std::cout << response.statusCode << "\n";
 
     while(std::getline(stream,line))
     {
         
-        std::cout << line << "\n";
+        //std::cout << line << "\n";
 
         int pos = line.find(":");
         
@@ -89,7 +89,7 @@ HttpResponse HttpClient::receive()
 
     if(response.headers.count("Content-Length"))
     {
-        std::cout << "Content-Length" << "\n";
+        //std::cout << "Content-Length" << "\n";
         
         printResponse(response,
                         stream,
@@ -97,7 +97,7 @@ HttpResponse HttpClient::receive()
     }
     if(response.headers["Transfer-Encoding"]=="chunked")
     {
-        std::cout << "TransferedEncoding" << "\n";
+        //std::cout << "TransferedEncoding" << "\n";
         
         chunkedResponse(response,
                         stream,
@@ -230,7 +230,7 @@ std::string HttpClient::chunkedResponse(
         
         std::size_t chunkSize = std::stoul(chunkSizeHex,nullptr,16);
         
-        std::cout << chunkSize << "\n";
+        //std::cout << chunkSize << "\n";
 
         while(responsebuff.size() < chunkSize +2)
         {

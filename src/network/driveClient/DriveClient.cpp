@@ -51,16 +51,70 @@ std::string DriveClient::sendRequest(const std::string &method,
         request+=requestBody;
     }
 
-    std::cout << "sendReq check" << "\n";
+
     m_client.send(request);
-    std::cout << "sendReq check" << "\n";
+
     
     HttpResponse response = m_client.receive();
-    std::cout << "sendReq check" << "\n";
+
     
     return response.body;
 
 }
+
+std::string DriveClient::getItemName(const std::string &ItemID)
+{
+    std::string requestBody;
+    std::string temp="/drive/v3/files/"+ItemID+"?fields=name";
+    std::string response=sendRequest("GET",
+                                    temp,
+                                    requestBody,
+                                    "json");
+    
+
+    nlohmann::json responseJson = nlohmann::json::parse(response);
+    
+    std::string ItemName = responseJson["name"];
+    if (ItemName=="My Drive")
+    {
+        return "root";
+    }
+    return ItemName;                                
+
+}
+
+std::string pwdPath;
+std::string DriveClient::pwdUsingID(const std::string &DirectoryID)
+{
+    std::string requestBody;
+    
+    std::string temp="/drive/v3/files/"+DirectoryID+"?fields=parents";
+    std::string response=sendRequest("GET",
+                                    temp,
+                                    requestBody,
+                                    "json");
+
+    
+    nlohmann::json responseJson = nlohmann::json::parse(response);
+    
+    std::string parentID =responseJson["parents"][0];
+
+    std::string nametemp=getItemName(responseJson["parents"][0]);
+    
+    if(nametemp!="root")
+    {
+        pwdUsingID(parentID);
+        
+    }
+    pwdPath+=nametemp+'/';
+
+    std::cout << '\r' << pwdPath;
+    return parentID;
+
+}
+
+
+
 
 
 std::string DriveClient::createFolder(const std::string &folderName,const std::string &parentID="root")

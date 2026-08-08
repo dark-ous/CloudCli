@@ -14,6 +14,7 @@ add_executable(cloudctl
     src/auth/authManager.cpp
     
     src/commands/HelpCommand.cpp
+    src/commands/PwdCommand.cpp
     src/commands/UploadFolderCommand.cpp
     src/commands/LoginCommand.cpp
     src/commands/VersionCommand.cpp
