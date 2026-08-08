@@ -15,7 +15,7 @@ class DriveClient
             const std::string &parentID);
 
         std::string pwdUsingID(const std::string &DirectoryID);
-        
+        std::string getDirectoryItems(const std::string &query);
 
         
     private:

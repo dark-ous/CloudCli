@@ -2,10 +2,12 @@
 #include "network/driveClient/DriveClient.hpp"
 #include <fstream>
 #include <nlohmann/json.hpp>
+#include <network/HttpResponse.hpp>
 
 #include <filesystem>
 
 namespace fs = std::filesystem;
+
 
 
 DriveClient::DriveClient(const std::string accessToken)
@@ -114,7 +116,19 @@ std::string DriveClient::pwdUsingID(const std::string &DirectoryID)
 }
 
 
+std::string DriveClient::getDirectoryItems(const std::string &query)
+{
+    std::string requestBody;
 
+    std::string requestPath="/drive/v3/files?q="+query+"&fields=files(id,name,mimeType,size)";
+    std::string response=sendRequest("GET",
+                                    requestPath,
+                                    requestBody,
+                                    "json"               
+                                );
+
+    return response;                                
+}
 
 
 std::string DriveClient::createFolder(const std::string &folderName,const std::string &parentID="root")

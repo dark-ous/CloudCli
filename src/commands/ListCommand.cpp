@@ -2,12 +2,13 @@
 #include "auth/TokenFetch.hpp"
 #include "network/HttpClient.hpp"
 #include "utils/utils.hpp"
+#include "network/driveClient/DriveClient.hpp"
 
 void ListCommand::execute(const int argc,const std::vector<std::string> &args)
 {
     std::string accessToken = TokenFetch::fetchAccessToken();
 
-    std::string FolderID="root";
+    std::string FolderID="root"; //to make it dynamic
     
     if(args[1]!="-file" & args[1]!="-folder")
     {
@@ -31,32 +32,31 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
         }
 
     }
-
     //std::cout << query;
     query=Util::urlEncoder(query);
 
-    std::string request =
-                "GET /drive/v3/files?q="+query+"&fields=files(id,name,mimeType,size) HTTP/1.1\r\n"
-                "Host: www.googleapis.com\r\n"
-                "Authorization: Bearer " + accessToken + "\r\n"
-                "Connection: close\r\n"
-                "\r\n";
+    DriveClient drive(accessToken);
 
-    HttpClient client;
 
-    client.connect(
-            "oauth2.googleapis.com",
-            "443"
-        );
+    //std::string request =
+    //            "GET /drive/v3/files?q="+query+"&fields=files(id,name,mimeType,size) HTTP/1.1\r\n"
+    //            "Host: www.googleapis.com\r\n"
+    //            "Authorization: Bearer " + accessToken + "\r\n"
+    //            "Connection: close\r\n"
+    //            "\r\n";
 
-    client.send(request);
-    
-    std::cout << "wdadwadaw" << "\n";
-    
+    // HttpClient client;
 
-    HttpResponse response = client.receive();
+    // client.connect(
+    //         "oauth2.googleapis.com",
+    //         "443"
+    //     );
+
+    // client.send(request);
+
+    std::string response = drive.getDirectoryItems(query);
    
-    auto files = nlohmann::json::parse(response.body);
+    auto files = nlohmann::json::parse(response);
     
     std::cout
     << std::left
