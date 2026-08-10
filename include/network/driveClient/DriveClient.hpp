@@ -17,6 +17,7 @@ public:
     std::string pwdUsingID(const std::string &DirectoryID);
     std::string getDirectoryItems(const std::string &query);
     std::string getItemsFromName(const std::string &query);
+    std::string getItemInstanceFromID(const std::string &ID, const std::string &Flags);
 
 private:
     HttpClient m_client;

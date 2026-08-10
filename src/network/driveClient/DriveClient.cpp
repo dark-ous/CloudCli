@@ -3,7 +3,7 @@
 #include <fstream>
 #include <nlohmann/json.hpp>
 #include <network/HttpResponse.hpp>
-
+#include "utils/utils.hpp"
 #include <filesystem>
 
 namespace fs = std::filesystem;
@@ -116,9 +116,25 @@ std::string DriveClient::getDirectoryItems(const std::string &query)
     return response;
 };
 
-std::string DriveClient::getItemsFromName(const std::string &query)
+std::string DriveClient::getItemInstanceFromID(const std::string &ID, const std::string &Flags)
 {
     std::string requestBody;
+
+    std::string requestPath = "/drive/v3/files/" + ID;
+    std::string response = sendRequest("GET",
+                                       requestPath,
+                                       requestBody,
+                                       "json");
+
+    return response;
+};
+
+std::string DriveClient::getItemsFromName(const std::string &Name)
+{
+    std::string requestBody;
+
+    std::string query = "name='" + Name + "'";
+    query = Util::urlEncoder(query);
 
     std::string requestPath = "/drive/v3/files?q=" + query + "&fields=files(id,name,mimeType,createdTime)";
     std::string response = sendRequest("GET",
