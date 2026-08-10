@@ -1,32 +1,29 @@
 #pragma once
-#include<string>
+#include <string>
 #include "network/HttpClient.hpp"
 
 class DriveClient
 {
-    public:
-        DriveClient(const std::string accessToken);
-        ~DriveClient()=default;
+public:
+    DriveClient(const std::string accessToken);
+    ~DriveClient() = default;
 
-        std::string createFolder(const std::string &folderName,
-            const std::string &parentID);
+    std::string createFolder(const std::string &folderName,
+                             const std::string &parentID);
 
-        std::string uploadFile(const std::string &folderName,
-            const std::string &parentID);
+    std::string uploadFile(const std::string &folderName,
+                           const std::string &parentID);
 
-        std::string pwdUsingID(const std::string &DirectoryID);
-        std::string getDirectoryItems(const std::string &query);
+    std::string pwdUsingID(const std::string &DirectoryID);
+    std::string getDirectoryItems(const std::string &query);
+    std::string getItemsFromName(const std::string &query);
 
-        
-    private:
-        HttpClient m_client;
-        std::string m_accessToken;
-        std::string getItemName(const std::string &ItemID);
-        std::string sendRequest(const std::string &method,
-                                const std::string &path,
-                                const std::string &requestBody,
-                                const std::string &requestType);
-
-
-
+private:
+    HttpClient m_client;
+    std::string m_accessToken;
+    std::string getItemName(const std::string &ItemID);
+    std::string sendRequest(const std::string &method,
+                            const std::string &path,
+                            const std::string &requestBody,
+                            const std::string &requestType);
 };

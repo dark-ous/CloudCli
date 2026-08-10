@@ -45,8 +45,7 @@ void UploadFolderCommand::execute(const int argc,const std::vector<std::string> 
 
   
     std::string accessToken = TokenFetch::fetchAccessToken();
-    //std::string folderName = args[1];  
-    
+  
     DriveClient drive(accessToken);
   
     std::string folderID = drive.createFolder(Folder.filename(),"root");

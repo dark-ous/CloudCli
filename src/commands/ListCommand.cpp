@@ -37,23 +37,6 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
 
     DriveClient drive(accessToken);
 
-
-    //std::string request =
-    //            "GET /drive/v3/files?q="+query+"&fields=files(id,name,mimeType,size) HTTP/1.1\r\n"
-    //            "Host: www.googleapis.com\r\n"
-    //            "Authorization: Bearer " + accessToken + "\r\n"
-    //            "Connection: close\r\n"
-    //            "\r\n";
-
-    // HttpClient client;
-
-    // client.connect(
-    //         "oauth2.googleapis.com",
-    //         "443"
-    //     );
-
-    // client.send(request);
-
     std::string response = drive.getDirectoryItems(query);
    
     auto files = nlohmann::json::parse(response);
