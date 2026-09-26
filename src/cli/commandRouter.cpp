@@ -60,6 +60,7 @@ CommandRouter::CommandRouter()
 void CommandRouter::route(const int argc,const std::vector<std::string> &args)
 {
     auto it = commands.find(args[0]);
+    
     if (it!=commands.end()){
         it->second->execute(argc,args);
     };

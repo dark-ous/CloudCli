@@ -8,7 +8,7 @@
 int main ( int argc , char* argv[]){
 
     if(argc < 2){
-        std::cout << "Command Usage : /gd {command}"<< "\n";
+        std::cout << "Command Usage : /cloudctl {command}"<< "\n";
         return 1;
     };
     std::vector<std::string> args(argv+1,argv+argc);

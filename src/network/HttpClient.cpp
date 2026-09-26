@@ -20,7 +20,7 @@ void HttpClient::connect(const std::string &host , const std::string &port)
 
     socket.handshake(asio::ssl::stream_base::client);
 
-    
+
 }
 
 void HttpClient::send(const std::string &request)

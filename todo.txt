@@ -1,3 +1,10 @@
+
+Today's task implemenet resumeable uploads 
+   > chunking big files into multiple streams 
+   Save the resumable session URI so you can upload the file data and query the upload status. A resumable session URI expires after one week.
+
+
+
 Major Features
  
  ability to move around in the google drive 
@@ -52,4 +59,6 @@ Todo Update
 
    fix system_error in remove command caused by transfer-coding i think something realted 
    to unorderedmap !! byebye
+
+
 

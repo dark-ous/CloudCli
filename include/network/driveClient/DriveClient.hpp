@@ -22,6 +22,7 @@ public:
 private:
     HttpClient m_client;
     std::string m_accessToken;
+    
     std::string getItemName(const std::string &ItemID);
     std::string sendRequest(const std::string &method,
                             const std::string &path,

@@ -6,25 +6,21 @@
 
 namespace fs = std::filesystem;
 
-
 void iteratorforFolder(auto &Folder,std::string &parentID,DriveClient &drive)
 {
 
 for( auto const &dir_entry : fs::directory_iterator{Folder})
     {
-        std::cout << "checks" << "\n";
-        
-        
-        
+
         std::cout <<  dir_entry.path() << "\n";
         
         if (fs::is_directory(dir_entry.path()))
-        {   std::cout << "checks" << "\n";
+        {   
             std::string folderID = drive.createFolder(fs::path(dir_entry.path()).filename(),parentID);
-            std::cout << "checks" << "\n";
+       
             std::cout << "Folder Created " <<fs::path(dir_entry.path()).filename() << "\n";
             std::cout << "Folder Was Created with ID : "<< folderID << "\n";
-            std::cout << "checks" << "\n";
+       
             iteratorforFolder(dir_entry.path(),folderID,drive);
             
         }else{
@@ -42,7 +38,6 @@ void UploadFolderCommand::execute(const int argc,const std::vector<std::string> 
 {
 
     const fs::path Folder(args[1]);
-
   
     std::string accessToken = TokenFetch::fetchAccessToken();
   

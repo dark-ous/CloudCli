@@ -15,3 +15,4 @@ public:
 
     virtual void execute(const int argc,const std::vector<std::string> &args) = 0;
 };
+

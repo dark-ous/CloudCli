@@ -103,6 +103,8 @@ std::string DriveClient::pwdUsingID(const std::string &DirectoryID)
     return parentID;
 };
 
+
+
 std::string DriveClient::getDirectoryItems(const std::string &query)
 {
     std::string requestBody;
@@ -175,17 +177,16 @@ std::string DriveClient::uploadFile(const std::string &filePath, const std::stri
         std::cerr << "Error opening file!" << std::endl;
         return "";
     }
-    std::cout << "file opened" << fileName << "\n";
-    std::cout << "check1"
-                 "\n";
+
+    std::cout << "File opened" << fileName << "\n";
 
     std::stringstream buffer;
+
     buffer << file.rdbuf();
-    std::cout << "check2"
-                 "\n";
+
+
     std::string fileContent = buffer.str();
-    std::cout << "check3"
-                 "\n";
+    
     std::string requestBody;
 
     requestBody += "--BOUNDARY\r\n";
@@ -204,16 +205,10 @@ std::string DriveClient::uploadFile(const std::string &filePath, const std::stri
     requestBody += "\r\n";
     requestBody += "--BOUNDARY--\r\n";
 
-    std::cout << "check4"
-                 "\n";
-
     std::string responseBody = sendRequest("POST",
                                            "/upload/drive/v3/files?uploadType=multipart",
                                            requestBody,
                                            "file");
-
-    std::cout << "check5"
-                 "\n";
 
     std::cout << responseBody << "\n";
 
