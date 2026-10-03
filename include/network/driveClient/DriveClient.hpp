@@ -24,6 +24,15 @@ private:
     std::string m_accessToken;
     
     std::string getItemName(const std::string &ItemID);
+    
+    std::string resumable_Request(
+                                            const std::string uri,
+                                            const std::uintmax_t chunkSize,
+                                            const std::uintmax_t chunkStart,
+                                            const std::uintmax_t fileSize,
+                                            const std::vector<char> &buffer);
+
+    std::string resumable_URI(const std::string name,const std::string type);
     std::string sendRequest(const std::string &method,
                             const std::string &path,
                             const std::string &requestBody,

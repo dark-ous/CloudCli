@@ -43,6 +43,12 @@ std::string DriveClient::sendRequest(const std::string &method,
         request += "Content-Length:" + std::to_string(requestBody.size()) + "\r\n";
     }
 
+    if (requestType == "text")
+    {
+        request += "Content-Type: text/plain; boundary=BOUNDARY\r\n";
+        request += "Content-Length:" + std::to_string(requestBody.size()) + "\r\n";
+    }
+
     request += "\r\n";
 
     if (!requestBody.empty())
@@ -53,8 +59,47 @@ std::string DriveClient::sendRequest(const std::string &method,
     m_client.send(request);
 
     HttpResponse response = m_client.receive();
+    return response.headers["Location"];
+    // return response.body;
+}
 
-    return response.body;
+std::string DriveClient::resumable_Request(
+                                            const std::string uri,
+                                            const std::uintmax_t chunkSize,
+                                            const std::uintmax_t chunkStart,
+                                            const std::uintmax_t fileSize,
+                                            const std::vector<char> &buffer)
+{
+
+    std::string request;
+  
+    std::uintmax_t chunkEnd = chunkStart+chunkSize-1;
+
+    request += "PUT " + uri + " HTTP/1.1\r\n";
+    
+    request += "Host: www.googleapis.com\r\n";
+    request += "Authorization: Bearer " + m_accessToken + "\r\n";
+    request += "Connection: keep-alive \r\n";
+    
+    // going to take alil risk  with the content-length
+    request += "Content-Length:"+ std::to_string(chunkSize) + "\r\n";
+    request += "Content-Range: bytes " + std::to_string(chunkStart)+"-"+std::to_string(chunkEnd)+"/"+std::to_string(fileSize)+"\r\n";
+    request+="Content-Type: application/octet-stream \r\n";
+    
+    request += "\r\n";
+
+    //std::cout << request <<"/n";
+
+    if (!buffer.empty())
+    {
+        request.append(buffer.data(),buffer.size());
+    }
+  
+    m_client.send(request);
+
+    HttpResponse response = m_client.receive();
+    std::cout << response.statusMessage;
+    return response.statusMessage;
 }
 
 std::string DriveClient::getItemName(const std::string &ItemID)
@@ -81,9 +126,9 @@ std::string DriveClient::pwdUsingID(const std::string &DirectoryID)
 {
     std::string requestBody;
 
-    std::string temp = "/drive/v3/files/" + DirectoryID + "?fields=parents";
+    std::string path = "/drive/v3/files/" + DirectoryID + "?fields=parents";
     std::string response = sendRequest("GET",
-                                       temp,
+                                       path,
                                        requestBody,
                                        "json");
 
@@ -102,8 +147,6 @@ std::string DriveClient::pwdUsingID(const std::string &DirectoryID)
     std::cout << '\r' << pwdPath;
     return parentID;
 };
-
-
 
 std::string DriveClient::getDirectoryItems(const std::string &query)
 {
@@ -165,12 +208,66 @@ std::string DriveClient::createFolder(const std::string &folderName, const std::
     return responseJson["id"];
 };
 
+// one week expiration ( resumable link generator)
+std::string DriveClient::resumable_URI(const std::string name, const std::string type)
+{
+    nlohmann::json metadata = {
+        {"name", name},
+        {"mimeType", "text/plain"}};
+
+    std::string path = "/upload/drive/v3/files?uploadType=resumable";
+    std::string response = sendRequest("POST",
+                                       path,
+                                       metadata.dump(),
+                                       "text");
+
+    return response;
+}
+
 std::string DriveClient::uploadFile(const std::string &filePath, const std::string &parentID = "root")
 {
 
-    std::ifstream file(filePath);
 
     std::string fileName = fs::path(filePath).filename();
+    std::uintmax_t fileSize = static_cast<std::uintmax_t>(fs::file_size(fs::path(filePath)));
+
+
+    if (fileSize >= 5242880)
+    {
+
+        std::uintmax_t chunkSize=1024*1024;
+
+        std::ifstream file(filePath,std::ios::binary);
+        
+        std::string uri = resumable_URI(fileName, "txt");
+        uri=uri.substr(26);
+        std::cout << uri << "\n";
+ 
+        std::uintmax_t chunkStart=0;
+        int i=0;
+        while(chunkStart < fileSize)
+        {   
+            std::cout << i ;
+            i++;
+     
+            std::uintmax_t remaining = fileSize - chunkStart;
+            std::uintmax_t currentChunkSize=std::min(chunkSize,remaining);
+            
+            std::vector<char>buffer(chunkSize);
+    
+            file.read(buffer.data(),chunkSize);
+
+            std::cout << resumable_Request(uri,chunkSize,chunkStart,fileSize,buffer);
+          
+            chunkStart+=currentChunkSize;
+        }
+
+
+        
+
+        return "";
+    }
+    std::ifstream file(filePath);
 
     if (!file.is_open())
     {
@@ -184,9 +281,8 @@ std::string DriveClient::uploadFile(const std::string &filePath, const std::stri
 
     buffer << file.rdbuf();
 
-
     std::string fileContent = buffer.str();
-    
+
     std::string requestBody;
 
     requestBody += "--BOUNDARY\r\n";

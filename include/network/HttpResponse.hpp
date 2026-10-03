@@ -4,7 +4,7 @@ struct HttpResponse
 {
     int statusCode=0;
 
-    std::string statuMessage;
+    std::string statusMessage;
     std::unordered_map<std::string,std::string> headers;
     std::string body;
 
