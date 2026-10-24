@@ -15,6 +15,7 @@ public:
                            const std::string &parentID);
 
     std::string pwdUsingID(const std::string &DirectoryID);
+    std::string findItems(const std::string &ItemName,const std::string &MimeType);
     std::string getDirectoryItems(const std::string &query);
     std::string getItemsFromName(const std::string &query);
     std::string getItemInstanceFromID(const std::string &ID, const std::string &Flags);
@@ -25,14 +26,15 @@ private:
     
     std::string getItemName(const std::string &ItemID);
     
-    std::string resumable_Request(
-                                            const std::string uri,
-                                            const std::uintmax_t chunkSize,
-                                            const std::uintmax_t chunkStart,
-                                            const std::uintmax_t fileSize,
+    int resumable_Request(
+                                            const std::string &RESUMABLEURL,
+                                            const std::uintmax_t &CHUNKSIZE,
+                                            const std::uintmax_t &chunkStart,
+                                            const std::uintmax_t &fileSize,
                                             const std::vector<char> &buffer);
 
-    std::string resumable_URI(const std::string name,const std::string type);
+    std::string resumable_URI(const std::string &name,const std::string &type);
+
     std::string sendRequest(const std::string &method,
                             const std::string &path,
                             const std::string &requestBody,

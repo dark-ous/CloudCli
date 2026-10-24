@@ -1,10 +1,8 @@
 #include "commands/RemoveItemCommand.hpp"
 
-
-
 void RemoveItemCommand::execute(const int argc,const std::vector<std::string> &args)
 {
-    
+       
     std::string accessToken = TokenFetch::fetchAccessToken();
     std::string ItemID=args[1];
 
@@ -27,6 +25,5 @@ void RemoveItemCommand::execute(const int argc,const std::vector<std::string> &a
     client.send(request);
     
     client.receive();
-    //std::cout << client.chunkedResponse();
     
 }

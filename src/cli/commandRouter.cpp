@@ -13,6 +13,7 @@
 #include "commands/ShareItemCommand.hpp"
 #include "commands/GivePermCommand.hpp"
 #include "commands/PwdCommand.hpp"
+#include "commands/FindCommand.hpp"
 
 CommandRouter::CommandRouter()
     {
@@ -54,6 +55,9 @@ CommandRouter::CommandRouter()
 
         commands["pwd"] =
         std::make_unique<PwdCommand>();
+        
+        commands["find"] =
+        std::make_unique<FindCommand>();
 
     };
 

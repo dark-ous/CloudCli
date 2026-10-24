@@ -31,9 +31,6 @@ for( auto const &dir_entry : fs::directory_iterator{Folder})
 
 }
 
-
-
-
 void UploadFolderCommand::execute(const int argc,const std::vector<std::string> &args)
 {
 
@@ -47,8 +44,5 @@ void UploadFolderCommand::execute(const int argc,const std::vector<std::string> 
     
     std::cout << "Folder Was Created with ID : "<< folderID << "\n";
     iteratorforFolder(Folder,folderID,drive);
-
- 
-
 
 }

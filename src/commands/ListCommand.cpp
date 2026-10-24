@@ -30,9 +30,12 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
         {
             query+="and mimeType='application/vnd.google-apps.folder'";
         }
+        else{
+            query+="and mimeType='application/vnd.google-apps.folder'";
+        }
 
     }
-    //std::cout << query;
+
     query=Util::urlEncoder(query);
 
     DriveClient drive(accessToken);
@@ -65,7 +68,6 @@ void ListCommand::execute(const int argc,const std::vector<std::string> &args)
             << std::setw(40) << name
             << std::setw(10) << type
             << std::setw(10) << id
-            
             << '\n';
 
     }
