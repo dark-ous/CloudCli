@@ -62,6 +62,6 @@ Todo Update
 
 
 
-????? add better filters for mimtype || itemtype fast and easier access to the files that are required not jsut some random bloat 
+{Done}????? add better filters for mimtype || itemtype fast and easier access to the files that are required not jsut some random bloat 
 
 improve the existing find files filer for itemtype currently only for mimetype files and folder diff for txt and files Phix it biatch

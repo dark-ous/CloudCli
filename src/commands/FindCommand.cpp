@@ -6,16 +6,25 @@
 
 void FindCommand::execute(const int argc,const std::vector<std::string> &args)
 {
-
-    std::string ItemName = args[1];
-    std::string ItemType = args[2];
+    if (argc < 3 )
+    {
+        std::cerr << "Too Less Arguments..." <<"\n";
+        throw;
+    }
+    
+    std::string ItemName="";
+    
+    if (argc == 4)
+    {
+        std::string ItemName = args[2];
+    }    
+ 
+    std::string ItemType = args[1];
 
     std::string accessToken = TokenFetch::fetchAccessToken();
+ 
     DriveClient drive(accessToken);
 
-    drive.findItems(ItemName,ItemType);
-
-
-
+    std::cout << drive.findItems(ItemType,ItemName);
 
 }
