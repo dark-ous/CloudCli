@@ -9,7 +9,8 @@ public:
     
     OAuthClient(
         std::string clientId,
-        std::string redirectUri
+        std::string redirectUri,
+        std::string clientSecret = ""
     );
     
     void exchangeCodeForToken(std::string &verifier,std::string &authCode);
@@ -19,4 +20,5 @@ public:
 private:
     std::string client_id;
     std::string redirect_uri;
+    std::string client_secret;
 };

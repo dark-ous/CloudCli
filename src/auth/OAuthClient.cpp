@@ -21,10 +21,12 @@ using asio::ip::tcp;
 
 OAuthClient::OAuthClient(
     std::string clientId,
-    std::string redirectUri
+    std::string redirectUri,
+    std::string clientSecret
 )
     : client_id(std::move(clientId)),
-      redirect_uri(std::move(redirectUri))
+      redirect_uri(std::move(redirectUri)),
+      client_secret(std::move(clientSecret))
 {
 }
 
@@ -38,10 +40,13 @@ void OAuthClient::exchangeCodeForToken(std::string &verifier,std::string &authCo
         std::string body =
                 "code=" + authCode +
                 "&client_id=" + client_id +
-                "&redirect_uri=" +redirect_uri +
+                "&redirect_uri=" + redirect_uri +
                 "&grant_type=authorization_code" +
-                "&code_verifier=" + verifier+
-                "&client_secret=REDACTED_OAUTH_CLIENT_SECRET";
+                "&code_verifier=" + verifier;
+        if (!client_secret.empty())
+        {
+            body += "&client_secret=" + client_secret;
+        }
 
         std::string request = 
                 "POST /token HTTP/1.1\r\n"
